@@ -534,7 +534,7 @@ module masku import ara_pkg::*; import rvv_pkg::*; #(
   assign vrgat_req_d = {
     vrgat_req_idx_d / NrLanes,
     vrgat_req_eew_d,
-    vrgat_req_vs_d,
+    vrgat_req_vs_d,//vinsn_issue.vs2;
     vrgat_req_is_last_req_d
   };
 
@@ -1099,12 +1099,12 @@ module masku import ara_pkg::*; import rvv_pkg::*; #(
 
     vrgat_cnt_d = vrgat_cnt_q;
 
-    vrgat_req_idx_d = '0;
-    vrgat_idx_fifo_push = 1'b0;
-    vrgat_req_fifo_push = 1'b0;
+    vrgat_req_idx_d = '0; //当前 gather 元素的 index 值
+    vrgat_idx_fifo_push = 1'b0;//index 是否压入 index FIFO
+    vrgat_req_fifo_push = 1'b0;//是否需要发真实取数请求
 
     // Track if an index overflow occurred past the 16 sampled bits
-    vrgat_idx_overflow = 1'b0;
+    vrgat_idx_overflow = 1'b0;//index 是否 out-of-range
 
     // Track if the index is out of range
     vrgat_idx_oor_d = 1'b0;

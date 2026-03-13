@@ -66,7 +66,7 @@ all: toolchains riscv-isa-sim verilator
 .PHONY: toolchains toolchain-gcc toolchain-llvm toolchain-llvm-main toolchain-llvm-newlib toolchain-llvm-rt
 toolchains: toolchain-gcc toolchain-llvm
 
-toolchain-llvm: toolchain-llvm-main toolchain-llvm-newlib toolchain-llvm-rt
+toolchain-llvm: toolchain-llvm-main toolchain-llvm-newlib
 
 toolchain-gcc: git-submodules Makefile
 	mkdir -p $(GCC_INSTALL_DIR)
@@ -116,13 +116,13 @@ toolchain-llvm-rt: git-submodules Makefile toolchain-llvm-main toolchain-llvm-ne
 	-DCOMPILER_RT_BUILD_MEMPROF=OFF \
 	-DCOMPILER_RT_BUILD_PROFILE=OFF \
 	-DCOMPILER_RT_BUILD_SANITIZERS=OFF \
-	-DCOMPILER_RT_BUILD_XRAY=OFF \
+	-DCOMPILER_RT_BUILD_XRAY=OFF -DCOMPILER_RT_BUILD_CTX_PROFILE=OFF \
 	-DCMAKE_C_COMPILER_WORKS=1 \
 	-DCMAKE_CXX_COMPILER_WORKS=1 \
 	-DCMAKE_SIZEOF_VOID_P=4 \
 	-DCMAKE_C_COMPILER="$(LLVM_INSTALL_DIR)/bin/clang" \
-	-DCMAKE_C_FLAGS="-march=rv64gc -mabi=lp64d -mno-relax -mcmodel=medany" \
-	-DCMAKE_ASM_FLAGS="-march=rv64gc -mabi=lp64d -mno-relax -mcmodel=medany" \
+	-DCMAKE_C_FLAGS="-march=rv64gc -mabi=lp64d -mno-relax -mcmodel=medany -D__linux__" \
+	-DCMAKE_ASM_FLAGS="-march=rv64gc -mabi=lp64d -mno-relax -mcmodel=medany -D__linux__" \
 	-DCMAKE_AR=$(LLVM_INSTALL_DIR)/bin/llvm-ar \
 	-DCMAKE_NM=$(LLVM_INSTALL_DIR)/bin/llvm-nm \
 	-DCMAKE_RANLIB=$(LLVM_INSTALL_DIR)/bin/llvm-ranlib \

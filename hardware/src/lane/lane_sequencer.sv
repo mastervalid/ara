@@ -315,7 +315,7 @@ module lane_sequencer import ara_pkg::*; import rvv_pkg::*; import cf_math_pkg::
         end
         VFU_None : begin
           // VRGATHER/VCOMPRESS use the MaskB opqueue with non-traditional request scheme
-          pe_req_ready = !(operand_request_valid_o[MaskB]) && ((vrgat_state_q == IDLE) && !masku_vrgat_req_valid_q);
+          pe_req_ready = 1;
         end
         default:;
       endcase
@@ -331,7 +331,7 @@ module lane_sequencer import ara_pkg::*; import rvv_pkg::*; import cf_math_pkg::
         vfu            : pe_req.vfu,
         use_vs1        : pe_req.use_vs1,
         // vrgather/vcompress request vs2 in a non-conventional way from MaskB, not ALU
-        use_vs2        : pe_req.use_vs2 && !(pe_req.op inside {[VRGATHER:VCOMPRESS]}),
+        use_vs2        : pe_req.use_vs2,
         use_vd_op      : pe_req.use_vd_op,
         scalar_op      : pe_req.scalar_op,
         use_scalar_op  : pe_req.use_scalar_op,
@@ -938,17 +938,17 @@ module lane_sequencer import ara_pkg::*; import rvv_pkg::*; import cf_math_pkg::
     // VRGATHER and VCOMPRESS access the opreq with ad-hoc requests
     if (vrgat_state_q == REQUESTING) begin
       // Here, we are sure the MaskB operand_request is free
-      operand_request[MaskB] = '{
-        vs         : masku_vrgat_req_q.vs,
-        eew        : masku_vrgat_req_q.eew,
-        scale_vl   : 1'b0,
-        cvt_resize : pe_req.cvt_resize,
-        vl         : 1,
-        vstart     : masku_vrgat_req_q.idx,
-        hazard     : '0,
-        default    : '0
-      };
-      operand_request_push[MaskB] = masku_vrgat_req_ready_d;
+      // operand_request[MaskB] = '{
+      //   vs         : masku_vrgat_req_q.vs,
+      //   eew        : masku_vrgat_req_q.eew,
+      //   scale_vl   : 1'b0,
+      //   cvt_resize : pe_req.cvt_resize,
+      //   vl         : 1,
+      //   vstart     : masku_vrgat_req_q.idx,
+      //   hazard     : '0,
+      //   default    : '0
+      // };
+      // operand_request_push[MaskB] = masku_vrgat_req_ready_d;
     end
   end: sequencer
 

@@ -1,37 +1,12 @@
-work-dpi/
-dw*
-site/*
-*.ucdb
-covhtmlreport/*
-work/*
-transcript
-*.ini
-*.wlf
-.moore
-*.vstf
-wlft*
-*nfs*
-src/moore.sv
-*.sig
-*.dtb
-*.dasm
-obj_dir/*
-/tmp*
-*.dasm
-/Bender.lock
-/Bender.local
-build/
-trace_*
-mems
-*log
-uart
-.bender
-.dvt
-.settings
-*.o
-install
-.project
-pyenv_ara/
-docs/build/
-docs/source/_templates/
-apps/_*
+# 忽略所有文件
+*
+
+# 不忽略目录（以便 Git 可以进入目录跟踪 .sv 文件）
+!*/
+
+# 跟踪 .sv 文件
+!*.sv
+
+# 必须跟踪 .gitignore 本身
+!.gitignore
+
